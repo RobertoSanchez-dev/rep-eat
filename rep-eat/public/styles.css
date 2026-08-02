@@ -1,0 +1,301 @@
+/* ============================================================
+   Recetario — sistema de diseño
+   Concepto: cuaderno de laboratorio de cocina.
+   Paleta: hierba (verde bosque) + miel (ámbar) sobre papel cálido.
+   Firma: la "bitácora" — cada intento/visita es una entrada
+   numerada con su nota en monoespaciado, como una medición.
+   ============================================================ */
+:root {
+  --paper:      #F1EADD;   /* fondo */
+  --surface:    #FBF7EF;   /* tarjetas */
+  --ink:        #24302A;   /* texto principal (verde casi negro) */
+  --ink-soft:   #5C6B60;   /* texto secundario */
+  --herb:       #34503F;   /* verde primario */
+  --herb-deep:  #223528;
+  --honey:      #C8871E;   /* acento ámbar */
+  --honey-soft: #EBD9B4;
+  --wine:       #8A3033;   /* notas bajas / borrar */
+  --line:       #D8CDB8;   /* hairline cálido */
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --shadow: 0 1px 2px rgba(34,48,42,.06), 0 8px 24px rgba(34,48,42,.07);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  /* textura sutil de papel */
+  background-image:
+    radial-gradient(circle at 100% 0, rgba(200,135,30,.04), transparent 40%),
+    radial-gradient(circle at 0 100%, rgba(52,80,63,.04), transparent 40%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--herb);
+  padding-top: var(--safe-top);
+  box-shadow: 0 2px 0 var(--herb-deep);
+}
+.topbar__inner { padding: 12px 18px 0; }
+.wordmark {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -.01em;
+  color: var(--paper);
+}
+.wordmark::after {
+  content: '·';
+  color: var(--honey);
+  margin-left: 4px;
+}
+.tabs { display: flex; gap: 4px; margin-top: 10px; }
+.tab {
+  appearance: none; border: 0; cursor: pointer;
+  background: transparent;
+  color: rgba(241,234,221,.62);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600; font-size: 15px;
+  padding: 10px 4px; margin-right: 18px;
+  border-bottom: 3px solid transparent;
+  transition: color .15s;
+}
+.tab[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--honey); }
+
+/* ---------- Layout ---------- */
+.app {
+  max-width: 640px; margin: 0 auto;
+  padding: 18px 16px calc(96px + var(--safe-bottom));
+}
+.view-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 4px 2px 16px;
+}
+.view-head h2 {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px;
+}
+.count { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--ink-soft); }
+
+/* ---------- Botones ---------- */
+.btn {
+  appearance: none; cursor: pointer; border: 0;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px;
+  border-radius: 999px; padding: 13px 20px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .08s, filter .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn--primary { background: var(--herb); color: var(--paper); }
+.btn--honey   { background: var(--honey); color: #2A1D06; }
+.btn--ghost   { background: transparent; color: var(--herb); border: 1.5px solid var(--line); }
+.btn--danger  { background: transparent; color: var(--wine); }
+.btn--block   { width: 100%; justify-content: center; }
+.btn--sm      { padding: 9px 14px; font-size: 14px; }
+
+/* botón flotante para crear */
+.fab {
+  position: fixed; right: 18px; z-index: 15;
+  bottom: calc(20px + var(--safe-bottom));
+  background: var(--honey); color: #2A1D06;
+  border: 0; cursor: pointer;
+  border-radius: 999px; padding: 15px 22px;
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px;
+  box-shadow: 0 6px 20px rgba(200,135,30,.4);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.fab:active { transform: scale(.96); }
+
+/* ---------- Tarjetas de lista ---------- */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.card {
+  background: var(--surface); border-radius: var(--r-md);
+  box-shadow: var(--shadow); border: 1px solid rgba(216,205,184,.5);
+  padding: 16px; cursor: pointer;
+  display: flex; gap: 14px; align-items: center;
+  transition: transform .08s;
+}
+.card:active { transform: scale(.99); }
+.card__body { flex: 1; min-width: 0; }
+.card__title {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px;
+  line-height: 1.2; margin-bottom: 3px;
+}
+.card__meta {
+  font-size: 13px; color: var(--ink-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.card__thumb {
+  width: 56px; height: 56px; border-radius: 10px; object-fit: cover;
+  flex-shrink: 0; background: var(--honey-soft);
+}
+
+/* rank número para restaurantes */
+.rank {
+  font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px;
+  color: var(--honey); width: 26px; text-align: center; flex-shrink: 0;
+}
+
+/* ---------- Chip de nota (escala verde→miel→vino) ---------- */
+.score {
+  font-family: 'Space Mono', monospace; font-weight: 700;
+  min-width: 44px; height: 44px; border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+  background: var(--honey-soft); color: var(--herb-deep);
+}
+.score--none { background: #E8E0D0; color: var(--ink-soft); font-size: 13px; }
+.score--lg { min-width: 58px; height: 58px; font-size: 22px; border-radius: 14px; }
+
+/* estado receta: sello */
+.stamp {
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  padding: 3px 8px; border-radius: 5px; border: 1.5px solid;
+}
+.stamp--final    { color: var(--herb); border-color: var(--herb); }
+.stamp--probando { color: var(--honey); border-color: var(--honey); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag {
+  font-size: 12px; color: var(--ink-soft);
+  background: rgba(216,205,184,.35); padding: 3px 9px; border-radius: 999px;
+}
+
+/* ---------- Detalle ---------- */
+.back {
+  appearance: none; background: 0; border: 0; cursor: pointer;
+  color: var(--herb); font-weight: 600; font-size: 15px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; margin-bottom: 8px;
+}
+.detail-head { margin-bottom: 20px; }
+.detail-title {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 27px;
+  line-height: 1.15; margin: 6px 0 8px;
+}
+.detail-sub { color: var(--ink-soft); font-size: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.detail-block { margin: 18px 0; }
+.detail-block h3 {
+  font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.prose { font-size: 15px; line-height: 1.6; white-space: pre-wrap; color: var(--ink); }
+
+/* ---------- Bitácora (la firma) ---------- */
+.log { position: relative; margin-top: 6px; }
+.log__entry {
+  position: relative; padding: 0 0 22px 34px;
+}
+/* línea vertical que conecta las entradas */
+.log__entry::before {
+  content: ''; position: absolute; left: 11px; top: 6px; bottom: -6px;
+  width: 2px; background: var(--line);
+}
+.log__entry:last-child::before { display: none; }
+.log__dot {
+  position: absolute; left: 4px; top: 4px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--surface); border: 3px solid var(--honey);
+}
+.log__card {
+  background: var(--surface); border: 1px solid rgba(216,205,184,.6);
+  border-radius: var(--r-md); padding: 14px; box-shadow: var(--shadow);
+}
+.log__top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.log__date { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--ink-soft); }
+.log__n { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--honey); font-weight: 700; }
+.log__field { margin-top: 10px; }
+.log__label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--ink-soft); margin-bottom: 2px;
+}
+.log__improve {
+  background: rgba(200,135,30,.08); border-left: 3px solid var(--honey);
+  padding: 8px 10px; border-radius: 0 8px 8px 0; margin-top: 10px;
+}
+.log__improve .log__label { color: var(--honey); }
+.log__photos { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.log__photos img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+
+/* ---------- Formularios / bottom sheet ---------- */
+.sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; }
+.sheet[hidden] { display: none; }
+.sheet__backdrop { position: absolute; inset: 0; background: rgba(34,48,42,.4); backdrop-filter: blur(2px); }
+.sheet__panel {
+  position: relative; width: 100%; max-width: 640px; margin: 0 auto;
+  background: var(--paper); border-radius: 22px 22px 0 0;
+  padding: 8px 20px calc(24px + var(--safe-bottom));
+  max-height: 92vh; overflow-y: auto;
+  animation: sheet-up .28s cubic-bezier(.2,.8,.25,1);
+}
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet__handle { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 8px auto 16px; }
+.sheet h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; margin-bottom: 16px; }
+
+.field { margin-bottom: 15px; }
+.field label {
+  display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px;
+}
+.field input, .field textarea, .field select {
+  width: 100%; font-family: 'Inter', sans-serif; font-size: 16px; color: var(--ink);
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-sm);
+  padding: 12px 13px; transition: border-color .15s;
+}
+.field textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none; border-color: var(--herb);
+}
+
+/* selector de nota 1..10 */
+.rating { display: flex; flex-wrap: wrap; gap: 6px; }
+.rating button {
+  flex: 1; min-width: 34px; appearance: none; cursor: pointer;
+  font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px;
+  padding: 10px 0; border-radius: 8px;
+  background: var(--surface); border: 1.5px solid var(--line); color: var(--ink);
+  transition: all .12s;
+}
+.rating button[aria-pressed="true"] { background: var(--honey); border-color: var(--honey); color: #2A1D06; }
+
+.sheet-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+/* subir foto */
+.photo-input { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.photo-input input[type=file] { display: none; }
+.photo-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+
+/* ---------- Vacío ---------- */
+.empty { text-align: center; padding: 60px 24px; color: var(--ink-soft); }
+.empty__mark { font-size: 40px; margin-bottom: 12px; opacity: .8; }
+.empty p { font-size: 15px; line-height: 1.5; max-width: 280px; margin: 0 auto 20px; }
+
+/* ---------- util ---------- */
+.spinner { text-align: center; padding: 50px; color: var(--ink-soft); font-family: 'Space Mono', monospace; font-size: 13px; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(90px + var(--safe-bottom)); z-index: 60;
+  background: var(--ink); color: var(--paper);
+  padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow); animation: toast-in .2s;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
